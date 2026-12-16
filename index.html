@@ -372,6 +372,43 @@ footer .src{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
 <p>Неофициальный фанатский гайд. Dota 2 принадлежит Valve.</p>
 </div></footer>
 
+<style>
+#prof{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;display:none}
+#prof.open{display:block;animation:pin .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pbar{position:sticky;top:0;z-index:3;background:rgba(11,6,22,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--ln)}
+.pbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.back{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 16px;background:var(--bg2);border:1px solid var(--ln);color:var(--ink);font-weight:800}
+.back:hover{border-color:var(--cy);transform:translateX(-3px)}
+.back .ic{transform:rotate(180deg)}
+.phead{--c:var(--cy);padding:34px 0 26px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,transparent),transparent 65%);border-bottom:1px solid var(--ln)}
+.phead .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.phead .big{display:grid;place-items:center;width:110px;height:110px;background:color-mix(in srgb,var(--c) 25%,var(--bg2));color:var(--c);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.phead .big .ic{width:52px;height:52px}
+.phead h1{font-size:clamp(32px,5vw,52px);margin:0 0 8px}
+.ptags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ptags span{display:flex;gap:5px;align-items:center;background:var(--bg2);border:1px solid var(--ln);padding:5px 10px;font-weight:700;font-size:14px}
+.pk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.pk3 div{background:var(--bg2);border:1px solid var(--ln);padding:12px}
+.pk3 strong{display:block;font:30px "Russo One","Exo 2",sans-serif;color:var(--c)}
+.pk3 small{color:var(--dim);font-size:13px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding:26px 0 50px}
+.pbox{background:var(--bg2);border:1px solid var(--ln);padding:16px;margin-bottom:16px}
+.pbox h3{display:flex;gap:8px;align-items:center;color:var(--c,var(--cy));margin-bottom:10px}
+.pbox p{margin:0 0 8px}
+.keyb{display:inline-flex;gap:8px;align-items:center;background:#1c0f33;border:1px solid var(--c);padding:8px 14px;font:18px "Russo One","Exo 2",sans-serif}
+.pit{display:grid;gap:8px}
+.pit .an{margin:0}
+.sim{display:flex;flex-wrap:wrap;gap:8px}
+.hlink{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+[data-h]{cursor:pointer}
+.hc .open{font-size:13px;font-weight:800;color:var(--c)}
+@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}.phead .wrap{grid-template-columns:minmax(0,1fr)}.phead .big{width:80px;height:80px}.pk3 strong{font-size:22px}}
+</style>
+<div id="prof" role="dialog" aria-modal="true" aria-label="Профиль героя">
+<div class="pbar"><div class="wrap"><button class="back" id="pback"><svg class="ic"><use href="#i-run"/></svg>Назад</button><span class="note">Esc — закрыть</span></div></div>
+<div id="pbody"></div>
+</div>
 <script>
 {
 const H=[
@@ -384,13 +421,13 @@ const V={S:"Топ пик",A:"Сильный пик",B:"Норм пик",C:"Сл
 const $=i=>document.getElementById(i);
 const ic=(n,s="")=>`<svg class="ic" ${s}><use href="#i-${n}"/></svg>`;
 const by={};H.forEach(h=>by[h[0]]=h);
-const av=n=>{const r=by[n]?by[n][3]:"dmg";return `<span class="av" title="${R[r]}" style="--c:var(--${r})">${ic(r)}${n}</span>`};
+const av=n=>{const r=by[n]?by[n][3]:"dmg";return `<span class="av" data-h="${n}" tabindex="0" title="Открыть профиль" style="--c:var(--${r})">${ic(r)}${n}</span>`};
 const hx=r=>`<span class="hx" style="--c:var(--${r})" title="${R[r]}">${ic(r)}</span>`;
 
 /* Быстрый пик */
 const best=r=>H.filter(h=>h[3]===r).sort((a,b)=>b[2]-a[2]);
 $("picks").innerHTML=["tank","heal","ctrl","dmg"].map(r=>{const l=r==="dmg"?[by["Sniper"],by["Mirana"],by["Hoodwink"]]:best(r).slice(0,3);const t=l[0];
-return `<div class="pk" style="--c:var(--${r})"><div class="rl">${ic(r)}${R[r]}</div><div class="who"><b>${t[0]}</b></div><div class="val">${r==="dmg"?"в 8 из 8 топ-составов":(t[2]>0?"+":"")+t[2].toFixed(1)+"%"}</div><div class="alt">Замена: ${l.slice(1).map(x=>x[0]).join(", ")}</div></div>`}).join("");
+return `<div class="pk" data-h="${t[0]}" tabindex="0" style="--c:var(--${r})"><div class="rl">${ic(r)}${R[r]}</div><div class="who"><b>${t[0]}</b></div><div class="val">${r==="dmg"?"в 8 из 8 топ-составов":(t[2]>0?"+":"")+t[2].toFixed(1)+"%"}</div><div class="alt">Замена: ${l.slice(1).map(x=>x[0]).join(", ")}</div></div>`}).join("");
 
 /* Тир-лист */
 const st={role:"all",free:false,q:""};
@@ -400,7 +437,7 @@ $("free").setAttribute("aria-pressed",st.free);
 const q=st.q.trim().toLowerCase();
 const rows=H.filter(h=>(st.role==="all"||h[3]===st.role)&&(!st.free||h[4])&&(!q||h[0].toLowerCase().includes(q)));
 $("list").innerHTML=rows.length?rows.map(h=>{const p=h[2]>=0,w=Math.min(Math.abs(h[2])/9*50,50);
-return `<div class="row"><div class="tr t${h[1]}">${h[1]}</div>${hx(h[3])}<div class="nm"><b>${h[0]}</b><div class="m" style="font-size:13px;color:var(--dim);align-items:center"><span class="vd v${h[1]}">${V[h[1]]}</span><span style="color:var(--${h[3]})">${R[h[3]]}</span><span style="display:flex;gap:3px;align-items:center;color:${h[4]?"var(--cy)":"var(--dim)"}">${ic(h[4]?"free":"cog")}${h[4]?"бесплатный":"100 шестерёнок"}</span>${h[5]?'<span class="nw">НОВЫЙ</span>':""}</div></div><div class="bar"><i class="${p?"p":"n"}" style="width:${w}%"></i></div><div class="dv ${p?"p":"n"}">${p?"+":""}${h[2].toFixed(1)}</div></div>`}).join(""):'<p class="note">Никого не найдено</p>';
+return `<div class="row" data-h="${h[0]}" tabindex="0"><div class="tr t${h[1]}">${h[1]}</div>${hx(h[3])}<div class="nm"><b>${h[0]}</b><div class="m" style="font-size:13px;color:var(--dim);align-items:center"><span class="vd v${h[1]}">${V[h[1]]}</span><span style="color:var(--${h[3]})">${R[h[3]]}</span><span style="display:flex;gap:3px;align-items:center;color:${h[4]?"var(--cy)":"var(--dim)"}">${ic(h[4]?"free":"cog")}${h[4]?"бесплатный":"100 шестерёнок"}</span>${h[5]?'<span class="nw">НОВЫЙ</span>':""}</div></div><div class="bar"><i class="${p?"p":"n"}" style="width:${w}%"></i></div><div class="dv ${p?"p":"n"}">${p?"+":""}${h[2].toFixed(1)}</div></div>`}).join(""):'<p class="note">Никого не найдено</p>';
 try{localStorage.setItem("mwm-f",JSON.stringify(st))}catch(e){}
 }
 try{Object.assign(st,JSON.parse(localStorage.getItem("mwm-f")||"{}"))}catch(e){}
@@ -447,7 +484,7 @@ const G=[
 let gr="all";
 function drawG(){
 $("roles2").innerHTML=Object.entries(R).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${gr===k}">${ic(k)}${v}</button>`).join("");
-$("hguide").innerHTML=G.filter(g=>gr==="all"||by[g[0]][3]===gr).map(g=>{const h=by[g[0]];return `<div class="hc" style="--c:var(--${h[3]})"><div class="t">${hx(h[3])}<div><b>${g[0]}</b><small>${V[h[1]]} · ${R[h[3]]} · ${h[4]?"бесплатный":"100 шестерёнок"}</small></div></div><p>${g[1]}</p><div class="k">${ic("star",'style="color:var(--c)"')}Главное: <span>${g[2]}</span></div><p>${ic("light",'style="color:var(--c);width:16px;height:16px"')} ${g[3]}</p><div class="sv">Сувениры: ${g[4]}</div></div>`}).join("");
+$("hguide").innerHTML=G.filter(g=>gr==="all"||by[g[0]][3]===gr).map(g=>{const h=by[g[0]];return `<div class="hc" data-h="${g[0]}" tabindex="0" style="--c:var(--${h[3]})"><div class="t">${hx(h[3])}<div><b>${g[0]}</b><small>${V[h[1]]} · ${R[h[3]]} · ${h[4]?"бесплатный":"100 шестерёнок"}</small></div></div><p>${g[1]}</p><div class="k">${ic("star",'style="color:var(--c)"')}Главное: <span>${g[2]}</span></div><p>${ic("light",'style="color:var(--c);width:16px;height:16px"')} ${g[3]}</p><div class="sv">Сувениры: ${g[4]}</div><div class="open">Открыть профиль →</div></div>`}).join("");
 }
 $("roles2").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){gr=b.dataset.g;drawG()}});
 drawG();
@@ -488,6 +525,49 @@ $("steps").innerHTML=S.map((s,i)=>`<div class="st" style="--c:${s[3]}">${ic(s[2]
 /* Советы */
 const P=[["cog","Первым откройте Largo","Потом Venomancer или Sniper"],["heart","Лишняя жизнь","Покупай первой"],["clock","Этап 3-3","Волны на 60 и 90 секунде"],["cart","Магазин с 2-2","Потолок 10 000 золота"],["warn","Проверь сложность","До поиска игры"],["star","Dota Plus","5 опыта за этап, 50 за победу"]];
 $("tipsL").innerHTML=P.map(p=>`<div class="tp"><span class="ico">${ic(p[0])}</span><p><b>${p[1]}</b>${p[2]}</p></div>`).join("");
+
+/* Профили героев */
+const slug=n=>"hero-"+n.toLowerCase().replace(/[^a-z]+/g,"-").replace(/-+$/,"");
+const GI={};G.forEach(g=>GI[g[0]]=g);
+const rank=[...H].sort((a,b)=>b[2]-a[2]).map(h=>h[0]);
+const MAGIC=["Lina","Invoker","Muerta","Bex & Bogg","Techies","Snapfire","Crystal Maiden","Keeper of the Light","Venomancer","Oracle","Dazzle","Arc Warden"];
+const AI={};A.forEach(a=>AI[a[0]]=a);
+function itemsFor(h){
+ if(h[0]==="Legion Commander")return["Arcanist's Armor","Apex","Vindicator's Axe","Spell Prism"];
+ if(h[3]==="tank")return["Arcanist's Armor","Vermillion Robe","Minotaur Horn"];
+ if(h[3]==="heal")return["Wand of the Brine","Arcanist's Armor","Trickster Cloak"];
+ if(h[3]==="ctrl")return["Spell Prism","Trickster Cloak","Force Boots"];
+ return MAGIC.includes(h[0])?["Spell Prism","Apex","Wand of the Brine"]:["Watcher's Gaze","Vindicator's Axe","Elven Tunic"];
+}
+let fromPage=false;
+const prof=$("prof");
+function openHero(n){
+ const h=by[n],g=GI[n];if(!h||!g)return closeHero();
+ const pos=rank.indexOf(n)+1,p=h[2]>=0,w=Math.min(Math.abs(h[2])/9*50,50);
+ const teams=T.filter(t=>t[0].includes(n));
+ const sim=H.filter(x=>x[3]===h[3]&&x[0]!==n).sort((a,b)=>b[2]-a[2]).slice(0,4);
+ const it=itemsFor(h).map(x=>AI[x]).filter(Boolean);
+ $("pbody").innerHTML=`<div class="phead" style="--c:var(--${h[3]})"><div class="wrap"><div class="big">${ic(h[3])}</div><div><h1>${n}</h1><div class="ptags"><span class="vd v${h[1]}">${V[h[1]]}</span><span style="color:var(--${h[3]})">${ic(h[3])}${R[h[3]]}</span><span>${ic(h[4]?"free":"cog")}${h[4]?"Бесплатный":"100 шестерёнок"}</span>${h[5]?'<span class="nw">НОВЫЙ</span>':""}</div></div></div>
+<div class="wrap"><div class="pk3"><div><strong>${p?"+":""}${h[2].toFixed(1)}%</strong><small>к винрейту против среднего</small></div><div><strong>${h[1]}</strong><small>тир</small></div><div><strong>#${pos}</strong><small>место из ${H.length}</small></div></div>
+<div class="bar" style="margin-top:12px"><i class="${p?"p":"n"}" style="width:${w}%"></i></div></div></div>
+<div class="wrap" style="--c:var(--${h[3]})"><div class="pgrid"><div>
+<div class="pbox"><h3>${ic("book")}Что делает</h3><p style="font-size:18px">${g[1]}</p></div>
+<div class="pbox"><h3>${ic("star")}Главная кнопка</h3><div class="keyb">${ic("star",'style="color:var(--c)"')}${g[2]}</div><p style="margin-top:12px">${ic("light",'style="color:var(--c)"')} ${g[3]}</p></div>
+<div class="pbox"><h3>${ic("gem")}Сувениры</h3><div>${g[4].split(", ").map(s=>`<span class="tg">${ic("star")}${s}</span>`).join("")}</div></div>
+<div class="pbox"><h3>${ic("users")}С кем играть</h3>${teams.length?`<div class="tms">${teams.map(t=>`<div class="tm${t[1]&&t[1]<40?" bad":""}"><div class="top"><div class="lab">${ic(t[1]&&t[1]<40?"warn":t[1]?"trophy":"star")}${t[2]||"Сильный"}</div><div class="wr">${t[1]?t[1]+"%":"★"}</div></div><div class="avs">${t[0].map(av).join("")}</div></div>`).join("")}</div>`:`<p class="note">В топ-составах не встречается. Бери с Legion Commander и Largo — они подходят почти ко всем.</p>`}</div>
+</div><div>
+<div class="pbox"><h3>${ic("gem")}Что собирать</h3><p class="note">${n==="Legion Commander"?"По реальным забегам дольше 30 минут.":"Подобрано по роли. Если предмета нет в списке героя, бери Apex — он есть у всех."}</p><div class="pit">${it.map(a=>`<div class="an" style="--c:var(--${a[4]})"><div class="hd"><b>${ic("gem")}${a[0]}</b><span class="gold">${a[1].toLocaleString("ru-RU")}</span></div><div class="ef">${a[3]}</div><div class="rc">${a[2].map(x=>`<span>${x}</span>`).join("<i>+</i>")}</div></div>`).join("")}</div></div>
+<div class="pbox" style="border-color:#e3cf86"><h3 style="color:#e3cf86">${ic("warn")}С 4-й сложности</h3><div><span class="tg">${ic("run")}Blink Dagger или Force Boots</span><span class="tg">${ic("wave")}Eul's Scepter</span><span class="tg">${ic("tank")}Защита от магии</span></div></div>
+<div class="pbox"><h3>${ic("chart")}Похожие герои</h3><div class="sim">${sim.map(x=>av(x[0])).join("")}</div></div>
+</div></div></div>`;
+ prof.classList.add("open");prof.scrollTop=0;document.body.style.overflow="hidden";$("pback").focus({preventScroll:true});
+}
+function closeHero(){prof.classList.remove("open");document.body.style.overflow=""}
+function route(){const m=location.hash.slice(1);const n=H.find(h=>slug(h[0])===m);n?openHero(n[0]):closeHero()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-h]");if(!t)return;e.preventDefault();fromPage=true;location.hash=slug(t.dataset.h)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&prof.classList.contains("open"))$("pback").click();if(e.key==="Enter"){const t=e.target.closest&&e.target.closest("[data-h]");if(t)t.click()}});
+$("pback").addEventListener("click",()=>{if(fromPage){fromPage=false;history.back()}else{history.replaceState(null,"",location.pathname+location.search);closeHero()}});
+addEventListener("hashchange",route);route();
 }
 </script>
 <style>
