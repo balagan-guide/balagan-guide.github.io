@@ -491,12 +491,11 @@ $("tipsL").innerHTML=P.map(p=>`<div class="tp"><span class="ico">${ic(p[0])}</sp
 }
 </script>
 <style>
-.cur-d,.cur-r{position:fixed;left:0;top:0;pointer-events:none;z-index:100;border-radius:50%;opacity:0;will-change:transform;transition:opacity .2s}
-.cur-d{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--mg)}
-.cur-r>i{display:block;width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid var(--cy);border-radius:50%;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,background .25s}
-.cur-r.on>i{transform:scale(1.6);border-color:var(--mg);background:rgba(208,96,143,.08)}
-.cur-r.dn>i{transform:scale(.7)}
-html.cc,html.cc *{cursor:none!important}html.cc input{cursor:text!important}
+html{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20stroke%3D%22%230b0616%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2013.5c1-1.4%202.8-1.2%204%200l1.6%202.2V20L5%2018.8z%22%20fill%3D%22%23d7d0ea%22/%3E%3Crect%20x%3D%2211.6%22%20y%3D%229.2%22%20width%3D%224.8%22%20height%3D%229%22%20rx%3D%222.4%22%20fill%3D%22%23d7d0ea%22/%3E%3Crect%20x%3D%2215.6%22%20y%3D%2210.2%22%20width%3D%224.6%22%20height%3D%228.5%22%20rx%3D%222.3%22%20fill%3D%22%23d7d0ea%22/%3E%3Crect%20x%3D%2219.4%22%20y%3D%2212%22%20width%3D%224.2%22%20height%3D%227.5%22%20rx%3D%222.1%22%20fill%3D%22%23d7d0ea%22/%3E%3Cpath%20d%3D%22M7.2%2014h16.6v6.6c0%203-2.3%205-5.4%205h-6c-3%200-5.2-2-5.2-5z%22%20fill%3D%22%23d7d0ea%22/%3E%3Crect%20x%3D%227.4%22%20y%3D%221.2%22%20width%3D%225.2%22%20height%3D%2215.5%22%20rx%3D%222.6%22%20fill%3D%22%23d7d0ea%22/%3E%3Crect%20x%3D%229%22%20y%3D%2224.6%22%20width%3D%2213%22%20height%3D%226.4%22%20rx%3D%221.2%22%20fill%3D%22%23d0608f%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%233fb4c0%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M8.6%206.2h2.8M8.6%2010.2h2.8M9.5%2018.5h11%22/%3E%3C/g%3E%3Cpath%20d%3D%22M15.5%2026.2l1.6%201.6-1.6%201.6-1.6-1.6z%22%20fill%3D%22%233fb4c0%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%223.3%22%20r%3D%22.9%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3C/svg%3E") 10 2,auto}
+a,button,.chip,.pk,.tm,.hc,.an,.mc,.tp,.st,.row,.av,.card{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%224%22%20r%3D%223.6%22%20fill%3D%22%23e3cf86%22%20opacity%3D%22.35%22/%3E%3Cg%20stroke%3D%22%230b0616%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2013.5c1-1.4%202.8-1.2%204%200l1.6%202.2V20L5%2018.8z%22%20fill%3D%22%23f0dc94%22/%3E%3Crect%20x%3D%2211.6%22%20y%3D%229.2%22%20width%3D%224.8%22%20height%3D%229%22%20rx%3D%222.4%22%20fill%3D%22%23f0dc94%22/%3E%3Crect%20x%3D%2215.6%22%20y%3D%2210.2%22%20width%3D%224.6%22%20height%3D%228.5%22%20rx%3D%222.3%22%20fill%3D%22%23f0dc94%22/%3E%3Crect%20x%3D%2219.4%22%20y%3D%2212%22%20width%3D%224.2%22%20height%3D%227.5%22%20rx%3D%222.1%22%20fill%3D%22%23f0dc94%22/%3E%3Cpath%20d%3D%22M7.2%2014h16.6v6.6c0%203-2.3%205-5.4%205h-6c-3%200-5.2-2-5.2-5z%22%20fill%3D%22%23f0dc94%22/%3E%3Crect%20x%3D%227.4%22%20y%3D%221.2%22%20width%3D%225.2%22%20height%3D%2215.5%22%20rx%3D%222.6%22%20fill%3D%22%23f0dc94%22/%3E%3Crect%20x%3D%229%22%20y%3D%2224.6%22%20width%3D%2213%22%20height%3D%226.4%22%20rx%3D%221.2%22%20fill%3D%22%236cc4cc%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%23d0608f%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M8.6%206.2h2.8M8.6%2010.2h2.8M9.5%2018.5h11%22/%3E%3C/g%3E%3Cpath%20d%3D%22M15.5%2026.2l1.6%201.6-1.6%201.6-1.6-1.6z%22%20fill%3D%22%23d0608f%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%223.3%22%20r%3D%22.9%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3C/svg%3E") 10 2,pointer}
+input{cursor:text}
+.spark{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--mg);border-radius:50%;pointer-events:none;z-index:100;animation:spk .45s ease-out forwards}
+@keyframes spk{from{transform:var(--p) scale(.2);opacity:1}to{transform:var(--p) scale(1.2);opacity:0}}
 .pk,.tm,.card,.an,.hc,.mc,.st,.tp,.mi,.kpi,.facts span{transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,background .28s}
 .pk:hover,.tm:hover,.card:hover,.an:hover,.hc:hover,.mc:hover,.st:hover,.tp:hover,.mi:hover{transform:translateY(-4px) scale(1.025);border-color:var(--c,var(--cy));background:#1b1030;position:relative;z-index:2}
 .facts span:hover{transform:translateY(-2px);border-color:var(--cy)}
@@ -507,22 +506,9 @@ html.cc,html.cc *{cursor:none!important}html.cc input{cursor:text!important}
 .tm .av:hover,.sk .av:hover{transform:scale(1.08)}
 nav a{transition:color .2s}
 </style>
-<div class="cur-d" aria-hidden="true"></div><div class="cur-r" aria-hidden="true"><i></i></div>
 <script>
 {
-const fine=matchMedia('(pointer:fine)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(fine&&!still){
-const d=document.querySelector('.cur-d'),r=document.querySelector('.cur-r');
-document.documentElement.classList.add('cc');
-let x=0,y=0,rx=0,ry=0,seen=false,run=false;
-const H='a,button,input,.pk,.tm,.card,.an,.hc,.mc,.st,.tp,.mi,.row,.chip,.av';
-function tick(){rx+=(x-rx)*.2;ry+=(y-ry)*.2;r.style.transform=`translate3d(${rx}px,${ry}px,0)`;if(Math.abs(x-rx)+Math.abs(y-ry)>.3)requestAnimationFrame(tick);else run=false}
-addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;d.style.transform=`translate3d(${x}px,${y}px,0)`;if(!seen){seen=true;rx=x;ry=y;d.style.opacity=r.style.opacity=1}if(!run){run=true;requestAnimationFrame(tick)}},{passive:true});
-addEventListener('pointerover',e=>r.classList.toggle('on',!!e.target.closest(H)),{passive:true});
-addEventListener('pointerdown',()=>r.classList.add('dn'),{passive:true});
-addEventListener('pointerup',()=>r.classList.remove('dn'),{passive:true});
-document.documentElement.addEventListener('mouseleave',()=>{d.style.opacity=r.style.opacity=0;seen=false});
-}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;const s=document.createElement('span');s.className='spark';s.style.setProperty('--p',`translate(${e.clientX}px,${e.clientY}px)`);document.body.appendChild(s);setTimeout(()=>s.remove(),500)},{passive:true});
 }
 </script>
 </body>
