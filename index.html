@@ -490,5 +490,40 @@ const P=[["cog","Первым откройте Largo","Потом Venomancer и�
 $("tipsL").innerHTML=P.map(p=>`<div class="tp"><span class="ico">${ic(p[0])}</span><p><b>${p[1]}</b>${p[2]}</p></div>`).join("");
 }
 </script>
+<style>
+.cur-d,.cur-r{position:fixed;left:0;top:0;pointer-events:none;z-index:100;border-radius:50%;opacity:0;will-change:transform;transition:opacity .2s}
+.cur-d{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--mg)}
+.cur-r>i{display:block;width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid var(--cy);border-radius:50%;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,background .25s}
+.cur-r.on>i{transform:scale(1.6);border-color:var(--mg);background:rgba(208,96,143,.08)}
+.cur-r.dn>i{transform:scale(.7)}
+html.cc,html.cc *{cursor:none!important}html.cc input{cursor:text!important}
+.pk,.tm,.card,.an,.hc,.mc,.st,.tp,.mi,.kpi,.facts span{transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,background .28s}
+.pk:hover,.tm:hover,.card:hover,.an:hover,.hc:hover,.mc:hover,.st:hover,.tp:hover,.mi:hover{transform:translateY(-4px) scale(1.025);border-color:var(--c,var(--cy));background:#1b1030;position:relative;z-index:2}
+.facts span:hover{transform:translateY(-2px);border-color:var(--cy)}
+.row{transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s}
+.row:hover{transform:translateX(6px);background:#170d2a}
+.chip,.av,.tg,.sk{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.chip:hover,.tg:hover,.sk:hover{transform:translateY(-2px)}
+.tm .av:hover,.sk .av:hover{transform:scale(1.08)}
+nav a{transition:color .2s}
+</style>
+<div class="cur-d" aria-hidden="true"></div><div class="cur-r" aria-hidden="true"><i></i></div>
+<script>
+{
+const fine=matchMedia('(pointer:fine)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(fine&&!still){
+const d=document.querySelector('.cur-d'),r=document.querySelector('.cur-r');
+document.documentElement.classList.add('cc');
+let x=0,y=0,rx=0,ry=0,seen=false,run=false;
+const H='a,button,input,.pk,.tm,.card,.an,.hc,.mc,.st,.tp,.mi,.row,.chip,.av';
+function tick(){rx+=(x-rx)*.2;ry+=(y-ry)*.2;r.style.transform=`translate3d(${rx}px,${ry}px,0)`;if(Math.abs(x-rx)+Math.abs(y-ry)>.3)requestAnimationFrame(tick);else run=false}
+addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;d.style.transform=`translate3d(${x}px,${y}px,0)`;if(!seen){seen=true;rx=x;ry=y;d.style.opacity=r.style.opacity=1}if(!run){run=true;requestAnimationFrame(tick)}},{passive:true});
+addEventListener('pointerover',e=>r.classList.toggle('on',!!e.target.closest(H)),{passive:true});
+addEventListener('pointerdown',()=>r.classList.add('dn'),{passive:true});
+addEventListener('pointerup',()=>r.classList.remove('dn'),{passive:true});
+document.documentElement.addEventListener('mouseleave',()=>{d.style.opacity=r.style.opacity=0;seen=false});
+}
+}
+</script>
 </body>
 </html>
